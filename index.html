@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Wedding Invite</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Great+Vibes&family=Playfair+Display:wght@600&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+    background: linear-gradient(135deg, #f4f1ed, #efeae3);
+    overflow-x:hidden;
+    position: relative;
+}
+
+/* 🌫 blobs */
+body::before{
+    content:"";
+    position:fixed;
+    width:300px;
+    height:300px;
+    background:rgba(156,133,121,0.15);
+    border-radius:50%;
+    filter:blur(80px);
+    top:-100px;
+    left:-100px;
+    z-index:-2;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    width:300px;
+    height:300px;
+    background:rgba(156,133,121,0.15);
+    border-radius:50%;
+    filter:blur(80px);
+    bottom:-100px;
+    right:-100px;
+    z-index:-2;
+}
+
+/* ✨ PURE CSS TEXTURE (grain effect) */
+body::selection { background: transparent; } /* just safe */
+
+body{
+    background-image:
+        radial-gradient(rgba(0,0,0,0.03) 1px, transparent 1px);
+    background-size: 3px 3px;
+}
+.section{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    padding:20px;
+}
+
+/* CARD */
+.container{max-width:420px;width:100%;}
+.card{
+    background:rgba(255,255,255,0.6);
+    backdrop-filter:blur(12px);
+    border-radius:25px;
+    overflow:hidden;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+.card img{
+    width:100%;
+    height:280px;
+    object-fit:cover;
+    animation:zoomImage 6s infinite alternate;
+}
+
+.content{padding:25px;}
+.title{font-size:24px;color:#4a4745;}
+.subtitle{font-size:13px;color:#8f8a85;margin:10px 0 20px;}
+
+.btn{
+    background:#9c8579;
+    color:white;
+    padding:12px 28px;
+    border-radius:30px;
+    border:none;
+    cursor:pointer;
+}
+
+/* DATE */
+.image-grid{display:flex;gap:12px;margin-bottom:25px;}
+.image-box{
+    width:95px;height:230px;border-radius:15px;
+    background-size:cover;
+    background-position:center;
+    position:relative;
+    opacity:0;
+    transform:translateY(50px);
+    transition:1s;
+}
+.image-box.show{opacity:1;transform:translateY(0);}
+.image-box span{
+    position:absolute;
+    bottom:12px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:38px;
+    color:white;
+}
+
+/* TEXT */
+.fade{opacity:0;transform:translateY(30px);transition:1s;}
+.show{opacity:1 !important;transform:translateY(0)!important;}
+
+.names{
+    font-family:'Great Vibes',cursive;
+    font-size:46px;
+    color:#1f4d2b;
+    text-align:center;
+}
+
+/* COUPLE */
+.person{text-align:center;margin-bottom:50px;}
+
+.person img{
+    width:250px;
+    border-radius:25px;
+    transform:scale(1.2);
+    filter:blur(10px);
+    opacity:0;
+    transition:1.5s;
+}
+.person.show img{
+    transform:scale(1);
+    filter:blur(0);
+    opacity:1;
+}
+
+.person h3{
+    font-family:'Great Vibes',cursive;
+    font-size:36px;
+}
+
+.role{color:#a07c3b;}
+.desc{font-size:14px;color:#777;}
+
+/* RINGS */
+.rings{
+    display:flex;
+    justify-content:center;
+    margin:40px 0;
+}
+
+/* EVENTS (UPDATED FONT) */
+.section h2{
+    font-family:'Cormorant Garamond', serif;
+    font-size:34px;
+    margin-bottom:25px;
+    letter-spacing:1px;
+}
+
+.event-card{
+    background:white;
+    border-radius:20px;
+    padding:20px;
+    margin-bottom:30px;
+    max-width:380px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    text-align:center;
+    font-family:'Cormorant Garamond', serif;
+}
+
+.event-card img{
+    width:100%;
+    border-radius:15px;
+    margin-bottom:15px;
+}
+
+.event-title{
+    font-size:26px;
+    font-weight:600;
+    color:#8c4f4f;
+    font-family:'Cormorant Garamond', serif;
+}
+
+.event-card p{
+    font-family:'Poppins', sans-serif;
+    font-size:14px;
+    color:#6f6a65;
+}
+
+.map-btn2{
+    margin-top:15px;
+    padding:10px 20px;
+    border:1px solid #444;
+    background:none;
+    cursor:pointer;
+}
+
+/* FLOAT */
+.float-btn{
+    position:fixed;
+    bottom:30px;
+    width:55px;height:55px;
+    border-radius:50%;
+    background:white;
+    box-shadow:0 5px 20px rgba(0,0,0,0.15);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+.music-btn{left:20px;}
+.map-btn{right:20px;}
+
+@keyframes zoomImage{
+    from{transform:scale(1);}
+    to{transform:scale(1.08);}
+}
+/* ✨ FOOTER */
+.footer{
+    text-align:center;
+    padding:30px 20px;
+    font-size:13px;
+    color:#6f6a65;
+}
+
+.footer .brand{
+    font-family:'Cormorant Garamond', serif;
+    font-size:16px;
+    color:#8c4f4f;
+}
+
+.footer a{
+    text-decoration:none;
+    color:#9c8579;
+    font-weight:500;
+}
+
+.footer a:hover{
+    text-decoration:underline;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<section class="section">
+<div class="container">
+<div class="card">
+<img src="cover.jpeg">
+<div class="content">
+<div class="title">Arun Alias & Anit Saji</div>
+<div class="subtitle">Our Wedding on 10th May</div>
+<button class="btn" onclick="openInvite()">OPEN INVITATION</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="section" id="invite">
+
+<div class="image-grid">
+    <div class="image-box" style="background-image:url('date.jpeg')"><span>10</span></div>
+    <div class="image-box" style="background-image:url('date1.jpeg')"><span>05</span></div>
+    <div class="image-box" style="background-image:url('date2.jpeg')"><span>26</span></div>
+</div>
+
+<div class="invite-text fade">You are warmly invited to celebrate with us.</div>
+<div class="names fade show" style="
+    padding-top: 20px;
+">Arun Alias <br>&amp;<br> Anit Saji</div>
+
+</section>
+
+<!-- COUPLE -->
+<section class="section">
+
+<div class="person">
+<img src="groom.png">
+<h3 style="
+    padding-top: 20px;
+">Arun Alias</h3>
+<div class="role">The Groom</div>
+<div class="role">S/O Mrs. Molly Alias and Mr. Alias N.Y</div>
+</div>
+
+<div class="rings">
+<svg viewBox="0 0 200 120" width="140">
+<ellipse cx="120" cy="70" rx="35" ry="20" stroke="gold" stroke-width="10" fill="none"/>
+<ellipse cx="80" cy="60" rx="35" ry="20" stroke="gold" stroke-width="10" fill="none"/>
+</svg>
+</div>
+
+<div class="person">
+<img src="bride.png">
+<h3 style="
+    padding-top: 20px;
+">Anit Saji</h3>
+<div class="role">The Bride</div>
+<div class="role">D/O Mrs. Sheeba Saji and Mr. Saji Paul</div>
+</div>
+
+</section>
+
+<!-- EVENTS -->
+<section class="section">
+
+<h2 class="fade">When & Where</h2>
+
+<div class="event-card fade">
+<img src="eve.jpeg">
+<div class="event-title">Madhuramveppu</div>
+<p>Friday, May 8, 2026</p>
+
+<p>Nambelil House,Kadamattom P.O<br>Kolenchery</p>
+<button class="map-btn2" onclick="openMap('nambelil')">View on Map</button>
+</div>
+
+<div class="event-card fade">
+<img src="wedding.jpeg">
+<div class="event-title">Wedding</div>
+<p>Sunday, May 10, 2026</p>
+
+<p>Njattumkalayil Hilltop<br>Kolenchery</p>
+<button class="map-btn2" onclick="openMap('hilltop')">View on Map</button>
+</div>
+
+</section>
+
+<!-- FLOAT -->
+<div class="float-btn music-btn" onclick="toggleMusic()">🎵</div>
+<div class="float-btn map-btn" onclick="openMap('general')">📍</div>
+
+<audio id="bgMusic" loop>
+    <source src="bg.mp3" type="audio/mpeg">
+</audio>
+<footer class="footer">
+    <p>Developed by <span class="brand">The Lily Pad</span></p>
+    <p>
+        <a href="https://instagram.com/__the_lily_pad__" target="_blank">
+            @__the_lily_pad__
+        </a>
+    </p>
+</footer>
+
+<script>
+
+function openInvite(){
+document.getElementById("invite").scrollIntoView({behavior:"smooth"});
+document.getElementById("bgMusic").play().catch(()=>{});
+}
+
+const observer=new IntersectionObserver((e)=>{
+e.forEach(x=>{if(x.isIntersecting)x.target.classList.add("show");});
+});
+
+document.querySelectorAll(".fade,.image-box,.person").forEach(el=>{
+observer.observe(el);
+});
+
+function toggleMusic(){
+    let m = document.getElementById("bgMusic");
+    m.paused ? m.play() : m.pause();
+}
+
+function openMap(type){
+
+    if(type === 'nambelil'){
+        window.open("https://maps.app.goo.gl/7NMs8Bg1oVLafPKQA");
+    }
+
+    else if(type === 'hilltop'){
+        window.open("https://maps.app.goo.gl/3ZYP2YuhptiXoyBn7");
+    }
+
+    else{
+        window.open("https://maps.app.goo.gl/3ZYP2YuhptiXoyBn7");
+    }
+
+}
+
+</script>
+
+</body>
+</html>
